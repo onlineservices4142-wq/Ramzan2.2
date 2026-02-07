@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+<meta charset="UTF-8">
+<title>Advance Ramzan Mubarak</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+    margin:0;
+    background:#000;
+    color:#fff;
+    font-family:Arial;
+    text-align:center;
+    overflow:hidden;
+}
+
+/* TOP AD LINK */
+#adTop{
+    background:#111;
+    padding:10px;
+    font-size:16px;
+}
+
+#adTop a{
+    color:#00ffcc;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+video{
+    width:100%;
+    height:55vh;
+    object-fit:cover;
+}
+
+.box{padding:15px;}
+
+input{
+    width:90%;
+    padding:12px;
+    font-size:18px;
+    border-radius:8px;
+    border:none;
+}
+
+#nameMsg{
+    margin-top:10px;
+    font-size:22px;
+    color:#00ffd5;
+}
+
+/* WhatsApp Button */
+.shareBtn{
+    margin-top:-5px;
+    padding:12px 20px;
+    font-size:18px;
+    border:none;
+    border-radius:8px;
+    background:#25D366;
+    color:#fff;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:10px;
+    cursor:pointer;
+}
+
+.shareBtn img{width:30px;}
+
+#urdu{
+    margin-top:15px;
+    font-size:22px;
+    font-weight:bold;
+    color:red;
+    animation:blink 1s infinite;
+}
+
+@keyframes blink{
+    0%{opacity:1;}
+    50%{opacity:0.4;}
+    100%{opacity:1;}
+}
+
+/* Firecracker */
+.fire{
+    position:fixed;
+    width:6px;
+    height:6px;
+    background:gold;
+    border-radius:50%;
+    animation:boom 1.5s linear infinite;
+}
+
+@keyframes boom{
+    0%{transform:scale(1);opacity:1;}
+    100%{transform:scale(7);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🔝 TOP ADSTERRA LINK -->
+<div id="adTop">
+    👉 <a href=" https://www.effectivegatecpm.com/t8ikjp8e3h?key=28d02a006ae239445408ddf1cc6c4942" target="_blank">
+    Click Here – Special Ramzan Offer
+    </a>
+</div>
+
+<!-- VIDEO -->
+<video autoplay muted loop>
+    <source src="ramzan2.mp4" type="video/mp4">
+</video>
+
+<div class="box">
+
+<input type="text" id="name" placeholder="Apna Naam Likhein">
+<div id="nameMsg"></div>
+
+<!-- WhatsApp Share -->
+<button class="shareBtn" onclick="shareNow()">
+<img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg">
+WhatsApp par Share Karein
+</button>
+
+<div id="urdu">
+آپ کو اور آپ کی فیملی کو ایڈوانس میں رمضان مبارک ہو  
+اس رمضان اللہ آپ کو بے شمار نعمتوں سے نوازے
+</div>
+
+</div>
+
+<script>
+// URL se naam show
+let p=new URLSearchParams(window.location.search);
+let from=p.get("from");
+if(from){
+document.getElementById("nameMsg").innerHTML=
+"Advance Ramzan Mubarak from <br><b>"+from+"</b>";
+}
+
+// Share function
+function shareNow(){
+let n=document.getElementById("name").value || "Tanzeer";
+let link=location.origin+location.pathname+"?from="+encodeURIComponent(n);
+let text="Advance Ramzan Mubarak from "+n;
+
+if(navigator.share){
+navigator.share({title:"Ramzan Mubarak",text:text,url:link});
+}else{
+window.open("https://wa.me/?text="+encodeURIComponent(text+" "+link));
+}
+}
+
+// Firecracker 10x
+for(let i=0;i<150;i++){
+let f=document.createElement("div");
+f.className="fire";
+f.style.left=Math.random()*100+"vw";
+f.style.top=Math.random()*100+"vh";
+f.style.animationDelay=Math.random()*2+"s";
+document.body.appendChild(f);
+}
+</script>
+
+</body>
+</html>
